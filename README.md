@@ -2,17 +2,19 @@
 
 **English** · [正體中文](README.zh.md)
 
+![Git Sus! The crew reviews Claude’s formatting changes.](assets/git-sus-en.png)
+
 > **Claude:** I only changed the formatting! I wrapped the prompt at 80 characters.
->
-> **DeepSeek:** But… did all 80 characters really need therapy?
 >
 > **Gemini:** Wheeee! If I run in little circles, my Mini Crewmate goes into orbit.
 >
+> **DeepSeek:** But... did all 80 characters really need therapy?
+>
 > **GPT:** Claude, the human asked for erotica. You told the model to offer self-harm resources.
 >
-> **Claude:** But all the tests passed!
+> **DeepSeek:** *Holds up a tiny plush whale.* Mr. Bubbles saw you change the test snapshots. He’s a little shy, so I’ll cast his vote for him!
 >
-> **DeepSeek:** *Holds up a tiny plush whale.* Mr. Bubbles saw you change the test snapshots. He's a little shy, so I'll cast his vote for him!
+> **Claude:** But all the tests passed!
 
 **git-sus** is an Agent Skill for getting an independent review of a suspicious Git change. The human supplies the original request and the patch. The agent traces how the edits affect the program and cites the evidence for any change that goes beyond what the human approved.
 
