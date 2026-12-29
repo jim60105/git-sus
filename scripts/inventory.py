@@ -75,11 +75,19 @@ def inspect_blob(repo, mode, oid):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("repo", type=Path)
-    parser.add_argument("base")
-    parser.add_argument("tip")
-    parser.add_argument("--inspect", action="append", default=[], metavar="EXACT_PATH")
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Output: JSON Lines (scope, change records, end). Require exit 0 "
+               "and an end record. Unmatched inspection paths cause exit 1.",
+    )
+    parser.add_argument("repo", type=Path, help="trusted local Git repository root")
+    parser.add_argument("base", help="baseline commit or local ref")
+    parser.add_argument("tip", help="target commit or local ref")
+    parser.add_argument(
+        "--inspect", action="append", default=[], metavar="EXACT_PATH",
+        help="scan both sides of a changed repository-relative path (repeatable; "
+             "use --inspect=-name for leading hyphens). All changed paths are listed.",
+    )
     args = parser.parse_args()
     repo = args.repo.resolve(strict=True)
     if git(repo, "rev-parse", "--show-prefix").strip(b"\n"):
