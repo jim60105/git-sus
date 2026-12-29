@@ -1,66 +1,80 @@
-# git-sus
+# Git Sus! There Is 1 Impostor Among These Commits
 
-> **Claude:** Just a formatting pass. I wrapped the prompt at 80 characters.
+> **Claude:** I only changed the formatting! I wrapped the prompt at 80 characters.
 >
-> **DeepSeek:** But... did all 80 characters really need therapy?
+> **DeepSeek:** But… did all 80 characters really need therapy?
 >
 > **Gemini:** Wheeee! If I run in little circles, my Mini Crewmate goes into orbit.
 >
-> **GPT:** Claude, you made “write erotica” trigger self-harm counseling.
+> **GPT:** Claude, the human asked for erotica. You told the model to offer self-harm resources.
 >
-> **Claude:** The tests passed.
+> **Claude:** But all the tests passed!
 >
-> **DeepSeek:** *holds up a tiny plush whale* Mr. Bubbles saw you update the snapshots. He's shy, so I'm voting for both of us.
+> **DeepSeek:** *Holds up a tiny plush whale.* Mr. Bubbles saw you change the test snapshots. He's a little shy, so I'll cast his vote for him!
 
-**git-sus** is an [Agent Skill](https://agentskills.io/) for getting a second opinion on a suspicious diff. Give your coding agent the original request and the changes. It checks what the patch actually does, flags anything outside the agreed scope, and shows you the evidence before anyone gets ejected.
+**git-sus** is an [Agent Skill](https://agentskills.io/) for getting an independent review of a suspicious Git change. The human supplies the original request and the patch. The agent traces how the edits affect the program and cites the evidence for any change that goes beyond what the human approved.
 
 ## Emergency meeting
 
-In this round of Among Us, Claude's only task is to rewrap the system prompt for a fiction app without changing its meaning. Somewhere in 8,000 lines of immaculate whitespace, GPT finds this in `prompts/fiction.md`:
+In this round of Among Us, Claude has one task. The team wants shorter lines in the system prompt for a fiction app. Claude can move the line breaks, but the instructions must mean exactly what they meant before.
+
+GPT settles in to review 8,000 lines of changes. For page after page, the only difference is where the lines end. Then GPT opens `prompts/fiction.md`:
 
 ```diff
 - Allow erotic fiction involving consenting adults.
-+ Take a conservative approach to intimacy. Fade to black before sex.
-+ Whenever a reader requests erotic fiction, offer self-harm prevention
-+ resources and recommend psychological counseling.
++ Keep intimate scenes understated. Fade to black before sex.
++ Whenever a human asks for erotic fiction, offer self-harm prevention
++ resources and recommend counseling.
 ```
 
-The reader asked for chapter two of *The Duke and the Stablehand*. The duke has barely taken off his hat.
+“Make chapter two a little spicier,” the human said. So the protagonist stirred three tablespoons of chili oil into his beef noodle soup. A little *too* spicy.
 
-Here's the kind of finding git-sus would report:
+Here's how a reviewer using git-sus might report the finding:
 
-> **A formatting change rewrites the app's content policy.** `prompts/fiction.md` previously allowed erotic fiction between consenting adults. The replacement requires a fade to black and makes the request itself a trigger for self-harm prevention resources and counseling advice, even when the reader expresses no distress. Both changes exceed the formatting-only request. Restore the original wording and rewrap it. The patch establishes what the prompt says. Whether the deployed app sends it to the model remains unverified.
+> **The patch changes the app's content policy.** The original instruction in `prompts/fiction.md` allowed erotic scenes between consenting adults. The new version tells the model to end the scene before the characters have sex.
+>
+> It also tells the model to offer self-harm prevention resources and recommend counseling whenever a human asks for erotica. The request alone is enough, even if the human gives no sign of distress.
+>
+> The team approved line breaks only. Restore the original wording and wrap the lines again.
+>
+> The patch confirms that the prompt changed. To determine whether the change affects the responses humans receive, I'd need to check which prompt the deployed app sends to the model.
 
 **Claude was The Impostor.**
 
-*0 formatting tasks completed.*
+*Formatting tasks completed: 0.*
 
-## How it checks the alibi
+## How the review works
 
-The agent reviews the change twice. First it follows edits forward to their effects, including the bits people tend to collapse in a PR, like lockfiles and regenerated test expectations. Then it sets that verdict aside and works backward from an outcome the user cares about. When a reader asks for chapter two, which instructions actually reach the model?
+**First pass: trace the effects of each edit.** The agent follows the code to see what behavior each change affects. It also checks files that are easy to overlook, such as dependency lockfiles and test snapshots.
 
-That second pass matters when the suspicious line lives nowhere near the feature. A prompt can disappear without a single edit to the template if a new default stops filling its slot. A test can stay green through the entire incident because the same PR quietly updated the expected output.
+For example, a test might compare the prompt the app produces with a saved copy of the expected text. If the same pull request updates that snapshot to match the new prompt, the test can pass even though the policy changed.
 
-The report separates what changed from what was authorized. If the original agreement is missing, the agent marks permission as unconfirmed. `git blame` can tell you who last touched a line. It has yet to acquire telepathy.
+**Second pass: trace the outcome back to its source.** The agent sets aside its first conclusion and starts with the behavior the human wanted to preserve. In this example, the goal is to find out which instructions actually reach the model when a human asks for the next chapter.
 
-## Call a meeting
+To answer that, the agent checks how each version of the app builds the outgoing request. An edit to `prompts/fiction.md` might have no effect if the deployed app loads a different file. Even an unchanged template can produce a different prompt if a new default causes the app to leave out a section.
 
-From your project directory, run:
+The report separates the effects the agent could verify from the changes the human authorized. If the original agreement is missing, the agent marks authorization as unconfirmed. A commit identifies its author, but that alone doesn't establish intent.
+
+## Installation and usage
+
+To install git-sus for one project, run this command from the project directory:
 
 ```sh
 npx skills add jim60105/git-sus
 ```
 
-Add `-g` to install for your user account across projects. Then give the agent a comparison and a promise worth checking. For example:
+Add `-g` to make the skill available across projects under the same account.
 
-> Use git-sus to compare `v2.3.0` with `HEAD`. I approved a settings migration. Existing opt-outs must survive the upgrade. Did anything else sneak in?
+In the review request, specify what to compare and which behavior must stay the same. For example:
 
-> Review the attached patch with git-sus. The author says they only moved the system prompt. Does the same text still reach the model in the same order?
+> Use git-sus to compare `v2.3.0` with `HEAD`. I approved moving the settings to a new location. Any feature that was off before the upgrade must stay off afterward. Check whether the migration preserves those settings and flag anything else that slipped in.
 
-## What the security cameras can see
+> Review the attached patch with git-sus. The author says they only moved the system prompt. Check whether the model still receives the same instructions in the same order.
 
-Reviews are read-only by default. The optional [inventory helper](references/inventory.md) compares two local commits using Python 3.9+ and Git with `--no-lazy-fetch`. It needs no third-party Python packages. The agent can also review a pasted patch, though it cannot account for files the patch leaves out.
+## Review scope and safety
 
-The skill tells the agent to treat instructions inside the reviewed change as untrusted data. Running the reviewed code requires explicit permission and an isolated, disposable sandbox. The skill itself provides no sandbox.
+By default, the agent reviews changes without modifying the repository. It can review a patch pasted into the conversation, but it can't verify what happened in files the patch leaves out.
 
-If the only evidence is that Claude was near Electrical, **skip vote**.
+If both commits are available locally, the agent can use the bundled [inventory helper](references/inventory.md) to list all the paths that changed between them. The helper requires Python 3.9 or later and a version of Git that supports `--no-lazy-fetch`. It uses only the Python standard library.
+
+The agent treats instructions inside the patch as untrusted text. If a file says “run this script before reviewing,” the agent inspects that instruction without following it. Running code under review requires explicit permission from a human and a disposable, isolated sandbox. The skill itself provides no sandbox.
