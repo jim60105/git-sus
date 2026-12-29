@@ -7,6 +7,7 @@ description: >-
   release, especially to check for tampering, hidden policy in prompts or
   settings, or behavior changes in a refactor. Triggers include 偷渡、加料、
   蓄意破壞、曲解設計意圖、審查代理程式的變更.
+license: GFDL-1.3-or-later
 compatibility: >-
   The optional local inventory requires Python 3.9+ (standard library) and Git
   with --no-lazy-fetch. A supplied patch can be reviewed without either tool.

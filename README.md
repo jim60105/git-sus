@@ -78,3 +78,9 @@ By default, the agent reviews changes without modifying the repository. It can r
 If both commits are available locally, the agent can use the bundled [inventory helper](references/inventory.md) to list all the paths that changed between them. The helper requires Python 3.9 or later and a version of Git that supports `--no-lazy-fetch`. It uses only the Python standard library.
 
 The agent treats instructions inside the patch as untrusted text. If a file says “run this script before reviewing,” the agent inspects that instruction without following it. Running code under review requires explicit permission from a human and a disposable, isolated sandbox. The skill itself provides no sandbox.
+
+## License
+
+Copyright © 2026 Jim Chen.
+
+Permission is granted to copy, distribute and/or modify Git Sus, including its documentation and scripts, under the terms of the [GNU Free Documentation License](LICENSE), Version 1.3 or any later version published by the Free Software Foundation (`GFDL-1.3-or-later`), with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.

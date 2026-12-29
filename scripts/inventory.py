@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GFDL-1.3-or-later
+
 """Inventory two local Git trees without executing code from either tree."""
 
 import argparse
