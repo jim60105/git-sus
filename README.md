@@ -1,5 +1,7 @@
 # Git Sus! There Is 1 Impostor Among These Commits
 
+**English** · [正體中文](README.zh.md)
+
 > **Claude:** I only changed the formatting! I wrapped the prompt at 80 characters.
 >
 > **DeepSeek:** But… did all 80 characters really need therapy?
