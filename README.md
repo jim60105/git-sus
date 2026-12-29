@@ -14,7 +14,7 @@
 >
 > **DeepSeek:** *Holds up a tiny plush whale.* Mr. Bubbles saw you change the test snapshots. He's a little shy, so I'll cast his vote for him!
 
-**git-sus** is an [Agent Skill](https://agentskills.io/) for getting an independent review of a suspicious Git change. The human supplies the original request and the patch. The agent traces how the edits affect the program and cites the evidence for any change that goes beyond what the human approved.
+**git-sus** is an Agent Skill for getting an independent review of a suspicious Git change. The human supplies the original request and the patch. The agent traces how the edits affect the program and cites the evidence for any change that goes beyond what the human approved.
 
 ## Emergency meeting
 
